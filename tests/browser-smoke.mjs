@@ -34,7 +34,9 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => { if (response.status() >= 400) badResponses.push(response.url()); });
   await page.goto(home);
-  assert.match(await page.title(), /BesTools/);
+  assert.match(await page.title(), /BesTools Bes工具箱/);
+  assert.equal(await page.locator('.wordmark small').innerText(), 'Bes工具箱');
+  assert.equal(await page.locator('.wordmark img').evaluate(img => img.src), await page.locator('link[rel="icon"]').evaluate(link => link.href));
   assert.equal(await page.locator('.tool-card').count(), 1);
   await page.screenshot({ path: path.join(output, 'home-desktop.png'), fullPage: true });
   await verifySupport(page, { output, prefix: 'home' });

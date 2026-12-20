@@ -32,9 +32,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .skip-link:focus { transform: translateY(0); }
 .page-shell { width: min(100%, 1120px); padding: 0 40px; margin: auto; }
 .site-header { min-height: 82px; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 1px solid var(--rule); }
-.wordmark { display: flex; align-items: baseline; font-size: 27px; font-weight: 750; letter-spacing: -1.2px; white-space: nowrap; }
-.wordmark span { font-size: 22px; font-weight: 500; margin-left: 2px; letter-spacing: -.8px; }
-.wordmark i { font-size: 31px; color: var(--accent); font-style: normal; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; color: light-dark(#192f3b, #eff5ee); font: 500 23px/1.1 system-ui, sans-serif; letter-spacing: -.04em; white-space: nowrap; }
+.wordmark:hover { text-decoration: none; }
+.wordmark strong { font-weight: 800; color: var(--accent); }
+.wordmark small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; letter-spacing: .05em; }
 .site-header nav { display: flex; align-items: center; gap: 24px; font-size: 13px; }
 .site-header nav a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
 .eyebrow { display: flex; align-items: center; gap: 9px; font-size: 11px; letter-spacing: 1.1px; font-weight: 600; }
@@ -207,7 +208,17 @@ html.support-modal-open { overflow: hidden; }
   .generator-layout { grid-template-columns: 1fr; }
   .result-panel { min-height: 320px; }
   .result-empty { padding: 40px 0 45px; }
-  .tool-heading h1 { font-size: 28px; }
+  .site-header { min-height: 68px; }
+  .breadcrumb { display: none; }
+  .tool-heading { margin: 16px 0; }
+  .tool-heading h1 { font-size: 25px; margin: 0 0 3px; }
+  .tool-heading .intro { font-size: 12px; line-height: 1.6; }
+  .setting-block { padding: 12px 0; }
+  legend { padding-top: 12px; }
+  #length-range, .presets { margin-top: 6px; }
+  .character-option { padding: 7px 9px; gap: 8px; }
+  .advanced summary { min-height: 46px; }
+  .preference-line { padding: 6px 0; }
   .privacy-note { padding: 20px 0 24px; }
   .support-invitation { align-items: flex-start; gap: 14px; padding: 20px; }
   .support-invitation .support-art { width: 76px; transform: scale(.85); transform-origin: left top; margin-right: -10px; }
@@ -230,8 +241,8 @@ html.support-modal-open { overflow: hidden; }
 @media (max-width: 380px) {
   .page-shell { padding: 0 16px; }
   .site-header nav { gap: 13px; font-size: 11px; }
-  .wordmark { font-size: 24px; }
-  .wordmark span { font-size: 20px; }
+  .wordmark { font-size: 20px; gap: 7px; }
+  .wordmark img { width: 34px; height: 34px; }
   .tool-card { gap: 12px; padding: 16px; }
   .tool-icon { width: 42px; height: 42px; border-radius: 10px; }
   .card-arrow { display: none; }
